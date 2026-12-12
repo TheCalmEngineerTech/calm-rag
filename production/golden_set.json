@@ -1,0 +1,10 @@
+[
+  {"question": "How do servers in a private subnet get internet access?", "expected_source": "networking.md"},
+  {"question": "What makes a subnet public?", "expected_source": "networking.md"},
+  {"question": "What is the difference between IaaS and PaaS?", "expected_source": "cloud_basics.md"},
+  {"question": "Who is responsible for patching the operating system?", "expected_source": "cloud_basics.md"},
+  {"question": "What should I do if an access key leaks on GitHub?", "expected_source": "security.md"},
+  {"question": "Where should passwords and API keys be stored?", "expected_source": "security.md"},
+  {"question": "Why run an app in two availability zones?", "expected_source": "cloud_basics.md"},
+  {"question": "How is a stateful firewall different from a stateless one?", "expected_source": "networking.md"}
+]
