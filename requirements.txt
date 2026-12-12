@@ -1,0 +1,6 @@
+numpy>=1.26
+scikit-learn>=1.4
+openai>=1.40
+# Optional: meaning-aware embeddings (RAG_EMBEDDER=sbert). Large download (~1 GB with PyTorch).
+# sentence-transformers>=3.0
+pytest>=8.0
