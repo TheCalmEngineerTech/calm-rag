@@ -6,6 +6,8 @@
 """
 
 import argparse
+import logging
+import os
 
 from rag.config import settings
 from rag.pipeline import ask, ingest
@@ -21,7 +23,21 @@ def print_answer(question: str) -> None:
     print()
 
 
+def setup_logging() -> None:
+    """Logs go to stderr so they never mix with the answer on stdout.
+
+    RAG_LOG_LEVEL=DEBUG also shows every retrieved chunk with its score,
+    which is the fastest way to debug a wrong answer.
+    """
+    logging.basicConfig(
+        level=os.getenv("RAG_LOG_LEVEL", "INFO").upper(),
+        format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
+        datefmt="%H:%M:%S",
+    )
+
+
 def main() -> None:
+    setup_logging()
     parser = argparse.ArgumentParser(description="Calm RAG - ask questions about your own documents")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("ingest", help="Read ./data and build the search index")

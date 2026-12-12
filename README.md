@@ -58,6 +58,15 @@ python app.py ask "How do private servers reach the internet?"
 python app.py chat                                     # ask questions in a loop
 ```
 
+Logs go to stderr (timings, chunk counts, which chunks were retrieved), the answer goes to stdout:
+
+```text
+16:34:36 INFO    rag.pipeline: retrieved 4 chunks, kept 1 above min_score=0.05
+16:34:36 DEBUG   rag.pipeline:   0.134  data/networking.md#0
+16:34:36 INFO    rag.generator: no LLM API key set; using extractive mode
+16:34:36 INFO    rag.pipeline: answered in 0.61s
+```
+
 Example output (offline mode):
 
 ```text
@@ -110,6 +119,7 @@ Every knob lives in [`rag/config.py`](rag/config.py) and can be changed with an 
 | `RAG_MIN_SCORE` | `0.05` | Chunks below this similarity are ignored |
 | `RAG_EMBEDDER` | `tfidf` | `tfidf` (offline) or `sbert` (neural) |
 | `RAG_LLM_MODEL` | `gpt-4o-mini` | Model used when an API key is set |
+| `RAG_LOG_LEVEL` | `INFO` | `DEBUG` also logs every retrieved chunk with its score |
 
 ---
 
